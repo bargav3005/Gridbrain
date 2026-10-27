@@ -1,0 +1,1387 @@
+{
+  "version": 1,
+  "author": "GRIDBRAIN Embedded Engineering Team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 120,
+      "left": 420,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd_grid",
+      "top": -220,
+      "left": 160,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-max7219-matrix",
+      "id": "max_disp",
+      "top": -220,
+      "left": 580,
+      "attrs": {
+        "chain": "4",
+        "layout": "parola",
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "alarm_buzzer",
+      "top": -210,
+      "left": 960,
+      "attrs": {
+        "volume": "0.3"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_hosp_cur",
+      "top": -90,
+      "left": -340,
+      "attrs": {
+        "label": "Hospital Current"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_hosp_volt",
+      "top": -90,
+      "left": -170,
+      "attrs": {
+        "label": "Hospital Voltage"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_resi_cur",
+      "top": 60,
+      "left": -340,
+      "attrs": {
+        "label": "Residential Current"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_resi_volt",
+      "top": 60,
+      "left": -170,
+      "attrs": {
+        "label": "Residential Voltage"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_comm_cur",
+      "top": 210,
+      "left": -340,
+      "attrs": {
+        "label": "Commercial Current"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_comm_volt",
+      "top": 210,
+      "left": -170,
+      "attrs": {
+        "label": "Commercial Voltage"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_indu_cur",
+      "top": 360,
+      "left": -340,
+      "attrs": {
+        "label": "Industrial Current"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_indu_volt",
+      "top": 360,
+      "left": -170,
+      "attrs": {
+        "label": "Industrial Voltage"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_solr_cur",
+      "top": 510,
+      "left": -340,
+      "attrs": {
+        "label": "Solar Farm Current"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_solr_volt",
+      "top": 510,
+      "left": -170,
+      "attrs": {
+        "label": "Solar Farm Voltage"
+      }
+    },
+    {
+      "type": "wokwi-74hc595",
+      "id": "sr_load",
+      "top": 70,
+      "left": 780,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-74hc595",
+      "id": "sr_health",
+      "top": 330,
+      "left": 780,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_hosp_act",
+      "top": 10,
+      "left": 980,
+      "attrs": {
+        "color": "green",
+        "label": "Hospital Active"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_hosp_act",
+      "top": 18,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_hosp_prio",
+      "top": 40,
+      "left": 980,
+      "attrs": {
+        "color": "blue",
+        "label": "Hospital Protected"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_hosp_prio",
+      "top": 48,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_resi_act",
+      "top": 70,
+      "left": 980,
+      "attrs": {
+        "color": "green",
+        "label": "Residential Active"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_resi_act",
+      "top": 78,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_resi_shed",
+      "top": 100,
+      "left": 980,
+      "attrs": {
+        "color": "orange",
+        "label": "Residential Shed"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_resi_shed",
+      "top": 108,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_comm_act",
+      "top": 130,
+      "left": 980,
+      "attrs": {
+        "color": "green",
+        "label": "Commercial Active"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_comm_act",
+      "top": 138,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_comm_shed",
+      "top": 160,
+      "left": 980,
+      "attrs": {
+        "color": "orange",
+        "label": "Commercial Shed"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_comm_shed",
+      "top": 168,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_indu_act",
+      "top": 190,
+      "left": 980,
+      "attrs": {
+        "color": "green",
+        "label": "Industrial Active"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_indu_act",
+      "top": 198,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_indu_shed",
+      "top": 220,
+      "left": 980,
+      "attrs": {
+        "color": "orange",
+        "label": "Industrial Shed"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_indu_shed",
+      "top": 228,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_solr_gen",
+      "top": 270,
+      "left": 980,
+      "attrs": {
+        "color": "green",
+        "label": "Solar Gen Active"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_solr_gen",
+      "top": 278,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_hosp_flt",
+      "top": 300,
+      "left": 980,
+      "attrs": {
+        "color": "red",
+        "label": "Hospital Fault"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_hosp_flt",
+      "top": 308,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_resi_flt",
+      "top": 330,
+      "left": 980,
+      "attrs": {
+        "color": "red",
+        "label": "Residential Fault"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_resi_flt",
+      "top": 338,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_comm_flt",
+      "top": 360,
+      "left": 980,
+      "attrs": {
+        "color": "red",
+        "label": "Commercial Fault"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_comm_flt",
+      "top": 368,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_indu_flt",
+      "top": 390,
+      "left": 980,
+      "attrs": {
+        "color": "red",
+        "label": "Industrial Fault"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_indu_flt",
+      "top": 398,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_grid_warn",
+      "top": 420,
+      "left": 980,
+      "attrs": {
+        "color": "yellow",
+        "label": "Grid Warning"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_grid_warn",
+      "top": 428,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_grid_crit",
+      "top": 450,
+      "left": 980,
+      "attrs": {
+        "color": "red",
+        "label": "Grid Critical"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_grid_crit",
+      "top": 458,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_sys_heart",
+      "top": 480,
+      "left": 980,
+      "attrs": {
+        "color": "green",
+        "label": "System Heartbeat"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_led_sys_heart",
+      "top": 488,
+      "left": 1050,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "lcd_grid:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v-20",
+        "h100"
+      ]
+    ],
+    [
+      "lcd_grid:VCC",
+      "esp:5V",
+      "red",
+      [
+        "v-30",
+        "h120"
+      ]
+    ],
+    [
+      "lcd_grid:SDA",
+      "esp:11",
+      "green",
+      [
+        "v-40",
+        "h180"
+      ]
+    ],
+    [
+      "lcd_grid:SCL",
+      "esp:12",
+      "blue",
+      [
+        "v-50",
+        "h200"
+      ]
+    ],
+    [
+      "max_disp:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v-20",
+        "h-50"
+      ]
+    ],
+    [
+      "max_disp:VCC",
+      "esp:5V",
+      "red",
+      [
+        "v-30",
+        "h-70"
+      ]
+    ],
+    [
+      "max_disp:DIN",
+      "esp:14",
+      "orange",
+      [
+        "v-40",
+        "h-90"
+      ]
+    ],
+    [
+      "max_disp:CS",
+      "esp:15",
+      "purple",
+      [
+        "v-50",
+        "h-110"
+      ]
+    ],
+    [
+      "max_disp:CLK",
+      "esp:13",
+      "yellow",
+      [
+        "v-60",
+        "h-130"
+      ]
+    ],
+    [
+      "alarm_buzzer:1",
+      "esp:GND.4",
+      "black",
+      [
+        "v20",
+        "h-300"
+      ]
+    ],
+    [
+      "alarm_buzzer:2",
+      "esp:21",
+      "red",
+      [
+        "v40",
+        "h-320"
+      ]
+    ],
+    [
+      "pot_hosp_cur:SIG",
+      "esp:1",
+      "gold",
+      [
+        "h50",
+        "v0"
+      ]
+    ],
+    [
+      "pot_hosp_volt:SIG",
+      "esp:2",
+      "cyan",
+      [
+        "h50",
+        "v0"
+      ]
+    ],
+    [
+      "pot_hosp_cur:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "v0"
+      ]
+    ],
+    [
+      "pot_hosp_cur:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "pot_hosp_volt:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "v0"
+      ]
+    ],
+    [
+      "pot_hosp_volt:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "pot_resi_cur:SIG",
+      "esp:3",
+      "gold",
+      [
+        "h50",
+        "v0"
+      ]
+    ],
+    [
+      "pot_resi_volt:SIG",
+      "esp:4",
+      "cyan",
+      [
+        "h50",
+        "v0"
+      ]
+    ],
+    [
+      "pot_resi_cur:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "v0"
+      ]
+    ],
+    [
+      "pot_resi_cur:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "pot_resi_volt:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "v0"
+      ]
+    ],
+    [
+      "pot_resi_volt:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "pot_comm_cur:SIG",
+      "esp:5",
+      "gold",
+      [
+        "h50",
+        "v0"
+      ]
+    ],
+    [
+      "pot_comm_volt:SIG",
+      "esp:6",
+      "cyan",
+      [
+        "h50",
+        "v0"
+      ]
+    ],
+    [
+      "pot_comm_cur:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "v0"
+      ]
+    ],
+    [
+      "pot_comm_cur:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "pot_comm_volt:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "v0"
+      ]
+    ],
+    [
+      "pot_comm_volt:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "pot_indu_cur:SIG",
+      "esp:7",
+      "gold",
+      [
+        "h50",
+        "v0"
+      ]
+    ],
+    [
+      "pot_indu_volt:SIG",
+      "esp:8",
+      "cyan",
+      [
+        "h50",
+        "v0"
+      ]
+    ],
+    [
+      "pot_indu_cur:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "v0"
+      ]
+    ],
+    [
+      "pot_indu_cur:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "pot_indu_volt:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "v0"
+      ]
+    ],
+    [
+      "pot_indu_volt:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "pot_solr_cur:SIG",
+      "esp:9",
+      "gold",
+      [
+        "h50",
+        "v0"
+      ]
+    ],
+    [
+      "pot_solr_volt:SIG",
+      "esp:10",
+      "cyan",
+      [
+        "h50",
+        "v0"
+      ]
+    ],
+    [
+      "pot_solr_cur:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "v0"
+      ]
+    ],
+    [
+      "pot_solr_cur:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "pot_solr_volt:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "v0"
+      ]
+    ],
+    [
+      "pot_solr_volt:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "esp:16",
+      "sr_load:DS",
+      "orange",
+      [
+        "h60",
+        "v-20"
+      ]
+    ],
+    [
+      "esp:17",
+      "sr_load:SHCP",
+      "yellow",
+      [
+        "h70",
+        "v-10"
+      ]
+    ],
+    [
+      "esp:18",
+      "sr_load:STCP",
+      "purple",
+      [
+        "h80",
+        "v0"
+      ]
+    ],
+    [
+      "sr_load:Q7S",
+      "sr_health:DS",
+      "cyan",
+      [
+        "h40",
+        "v120",
+        "h-40"
+      ]
+    ],
+    [
+      "sr_load:SHCP",
+      "sr_health:SHCP",
+      "yellow",
+      [
+        "h30",
+        "v130",
+        "h-30"
+      ]
+    ],
+    [
+      "sr_load:STCP",
+      "sr_health:STCP",
+      "purple",
+      [
+        "h20",
+        "v140",
+        "h-20"
+      ]
+    ],
+    [
+      "sr_load:VCC",
+      "esp:3V3.2",
+      "red",
+      [
+        "h-40",
+        "v0"
+      ]
+    ],
+    [
+      "sr_load:MR",
+      "esp:3V3.2",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "sr_load:GND",
+      "esp:GND.3",
+      "black",
+      [
+        "h-40",
+        "v0"
+      ]
+    ],
+    [
+      "sr_load:OE",
+      "esp:GND.3",
+      "black",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "sr_health:VCC",
+      "esp:3V3.2",
+      "red",
+      [
+        "h-40",
+        "v0"
+      ]
+    ],
+    [
+      "sr_health:MR",
+      "esp:3V3.2",
+      "red",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "sr_health:GND",
+      "esp:GND.3",
+      "black",
+      [
+        "h-40",
+        "v0"
+      ]
+    ],
+    [
+      "sr_health:OE",
+      "esp:GND.3",
+      "black",
+      [
+        "h-30",
+        "v0"
+      ]
+    ],
+    [
+      "sr_load:Q0",
+      "led_hosp_act:A",
+      "green",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_hosp_act:C",
+      "res_led_hosp_act:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_hosp_act:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-100"
+      ]
+    ],
+    [
+      "sr_load:Q1",
+      "led_hosp_prio:A",
+      "blue",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_hosp_prio:C",
+      "res_led_hosp_prio:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_hosp_prio:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-100"
+      ]
+    ],
+    [
+      "sr_load:Q2",
+      "led_resi_act:A",
+      "green",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_resi_act:C",
+      "res_led_resi_act:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_resi_act:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-100"
+      ]
+    ],
+    [
+      "sr_load:Q3",
+      "led_resi_shed:A",
+      "orange",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_resi_shed:C",
+      "res_led_resi_shed:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_resi_shed:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-100"
+      ]
+    ],
+    [
+      "sr_load:Q4",
+      "led_comm_act:A",
+      "green",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_comm_act:C",
+      "res_led_comm_act:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_comm_act:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-100"
+      ]
+    ],
+    [
+      "sr_load:Q5",
+      "led_comm_shed:A",
+      "orange",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_comm_shed:C",
+      "res_led_comm_shed:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_comm_shed:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-100"
+      ]
+    ],
+    [
+      "sr_load:Q6",
+      "led_indu_act:A",
+      "green",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_indu_act:C",
+      "res_led_indu_act:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_indu_act:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-100"
+      ]
+    ],
+    [
+      "sr_load:Q7",
+      "led_indu_shed:A",
+      "orange",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_indu_shed:C",
+      "res_led_indu_shed:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_indu_shed:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-100"
+      ]
+    ],
+    [
+      "sr_health:Q0",
+      "led_solr_gen:A",
+      "green",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_solr_gen:C",
+      "res_led_solr_gen:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_solr_gen:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-150"
+      ]
+    ],
+    [
+      "sr_health:Q1",
+      "led_hosp_flt:A",
+      "red",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_hosp_flt:C",
+      "res_led_hosp_flt:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_hosp_flt:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-150"
+      ]
+    ],
+    [
+      "sr_health:Q2",
+      "led_resi_flt:A",
+      "red",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_resi_flt:C",
+      "res_led_resi_flt:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_resi_flt:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-150"
+      ]
+    ],
+    [
+      "sr_health:Q3",
+      "led_comm_flt:A",
+      "red",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_comm_flt:C",
+      "res_led_comm_flt:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_comm_flt:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-150"
+      ]
+    ],
+    [
+      "sr_health:Q4",
+      "led_indu_flt:A",
+      "red",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_indu_flt:C",
+      "res_led_indu_flt:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_indu_flt:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-150"
+      ]
+    ],
+    [
+      "sr_health:Q5",
+      "led_grid_warn:A",
+      "yellow",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_grid_warn:C",
+      "res_led_grid_warn:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_grid_warn:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-150"
+      ]
+    ],
+    [
+      "sr_health:Q6",
+      "led_grid_crit:A",
+      "red",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_grid_crit:C",
+      "res_led_grid_crit:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_grid_crit:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-150"
+      ]
+    ],
+    [
+      "sr_health:Q7",
+      "led_sys_heart:A",
+      "green",
+      [
+        "h40",
+        "v0"
+      ]
+    ],
+    [
+      "led_sys_heart:C",
+      "res_led_sys_heart:1",
+      "gray",
+      [
+        "h10",
+        "v0"
+      ]
+    ],
+    [
+      "res_led_sys_heart:2",
+      "esp:GND.4",
+      "black",
+      [
+        "h20",
+        "v-150"
+      ]
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}
