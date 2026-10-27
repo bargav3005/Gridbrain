@@ -148,6 +148,248 @@ interface GridStateResponse {
   wokwiPots?: WokwiState
 }
 
+const INITIAL_SIMULATION_NODES: GridNode[] = [
+  {
+    id: 'sim-1',
+    name: 'Node 1 — Generation Source',
+    shortName: 'Node 1 (Solar Bus)',
+    mcu: 'Wokwi ESP32 Node 1 (Solar Inverter)',
+    role: 'Generation Source',
+    description: 'Main solar generation feed supplying the local DC/AC microgrid bus.',
+    healthPercent: 100,
+    status: 'online',
+    lastSeen: 'Live Wokwi Stream',
+    electrical: {
+      current: 18.0,
+      currentUnit: 'A',
+      voltage: 240.0,
+      voltageUnit: 'V',
+      power: 4.32,
+      powerUnit: 'kW',
+      loadState: 'GENERATING (Bus Supply)',
+    },
+    faultAndHealth: {
+      anomalyScore: 0.02,
+      isolationState: 'Connected',
+      recoveryState: 'Stable',
+    },
+    localDecision: {
+      requiredLoad: 4.32,
+      requiredLoadUnit: 'kW',
+      assignedPriority: 'Primary Supply',
+      recommendedAction: 'Maintain active solar MPPT generation and reserve dispatch headroom.',
+    },
+    specificVisuals: {
+      availableSupply: '4.32 kW',
+      totalRequestedDemand: '3.50 kW',
+      estimatedDeficit: '0.00 kW',
+      nodeConnectivity: 'Mesh Primary (Wokwi)',
+      priorityDecisions: 'Supply Primary · Feeds all sub-buses',
+      controllerStatus: 'Optimal Inverter Tracking',
+    },
+    aiAnalysis: 'Solar generation unit operating at peak 4.32 kW across 240V bus with minimal harmonic distortion.',
+    history: [
+      { time: '10:00:00', current: 17.8, power: 4.28, voltage: 240.2 },
+      { time: '10:00:02', current: 18.0, power: 4.32, voltage: 240.0 },
+      { time: '10:00:04', current: 18.1, power: 4.34, voltage: 239.9 },
+      { time: '10:00:06', current: 17.9, power: 4.30, voltage: 240.1 },
+      { time: '10:00:08', current: 18.0, power: 4.32, voltage: 240.0 },
+    ],
+  },
+  {
+    id: 'sim-2',
+    name: 'Node 2 — Critical Load (Protected)',
+    shortName: 'Node 2 (Critical)',
+    mcu: 'Wokwi Node 2 Controller',
+    role: 'Critical Protected Load',
+    description: 'Critical facility requiring guaranteed uninterrupted power with zero shedding.',
+    healthPercent: 99,
+    status: 'online',
+    lastSeen: 'Live Wokwi Stream',
+    electrical: {
+      current: 4.2,
+      currentUnit: 'A',
+      voltage: 230.0,
+      voltageUnit: 'V',
+      power: 0.97,
+      powerUnit: 'kW',
+      loadState: 'CONNECTED (Protected)',
+    },
+    faultAndHealth: {
+      anomalyScore: 0.01,
+      isolationState: 'Connected',
+      recoveryState: 'Ready',
+    },
+    localDecision: {
+      requiredLoad: 0.97,
+      requiredLoadUnit: 'kW',
+      assignedPriority: 'Priority 1 (Protected)',
+      recommendedAction: 'Continuous protection enabled. Fallback local battery reserve engaged if bus drops.',
+    },
+    specificVisuals: {
+      essentialLoadStatus: 'Energized (100%)',
+      flexibleLoadStatus: 'Locked Non-sheddable',
+      nodeHealth: '99% Normal',
+      lastTelemetryTime: 'Wokwi Live (0s ago)',
+      unmetCriticalDemand: '0.00 kW',
+    },
+    aiAnalysis: 'Priority 1 critical feeder operating steadily at 0.97 kW with protected status.',
+    history: [
+      { time: '10:00:00', current: 4.1, power: 0.95, voltage: 230.0 },
+      { time: '10:00:02', current: 4.2, power: 0.97, voltage: 230.0 },
+      { time: '10:00:04', current: 4.2, power: 0.97, voltage: 230.0 },
+      { time: '10:00:06', current: 4.3, power: 0.99, voltage: 229.8 },
+      { time: '10:00:08', current: 4.2, power: 0.97, voltage: 230.0 },
+    ],
+  },
+  {
+    id: 'sim-3',
+    name: 'Node 3 — Flexible Load 1',
+    shortName: 'Node 3 (Flex 1)',
+    mcu: 'Wokwi Node 3 Controller',
+    role: 'Flexible Load (Priority 4)',
+    description: 'First stage sheddable municipal load with configurable priority curtailment.',
+    healthPercent: 98,
+    status: 'online',
+    lastSeen: 'Live Wokwi Stream',
+    electrical: {
+      current: 6.0,
+      currentUnit: 'A',
+      voltage: 230.0,
+      voltageUnit: 'V',
+      power: 1.38,
+      powerUnit: 'kW',
+      loadState: 'CONNECTED',
+    },
+    faultAndHealth: {
+      anomalyScore: 0.03,
+      isolationState: 'Connected',
+      recoveryState: 'Normal',
+    },
+    localDecision: {
+      requiredLoad: 1.38,
+      requiredLoadUnit: 'kW',
+      assignedPriority: 'Priority 4 (First to shed)',
+      recommendedAction: 'Operate normally. Mark as first candidate for curtailment during supply deficit.',
+    },
+    specificVisuals: {
+      branchCurrent: '6.00 A',
+      estimatedBranchPower: '1.38 kW',
+      flexibleLoadState: 'Energized',
+      configuredDemand: '1.38 kW',
+      nodeHealth: '98% Nominal',
+    },
+    aiAnalysis: 'Flexible branch drawing 6.0A at nominal 230V without branch overload.',
+    history: [
+      { time: '10:00:00', current: 5.9, power: 1.36, voltage: 230.0 },
+      { time: '10:00:02', current: 6.0, power: 1.38, voltage: 230.0 },
+      { time: '10:00:04', current: 6.1, power: 1.40, voltage: 229.9 },
+      { time: '10:00:06', current: 6.0, power: 1.38, voltage: 230.0 },
+      { time: '10:00:08', current: 6.0, power: 1.38, voltage: 230.0 },
+    ],
+  },
+  {
+    id: 'sim-4',
+    name: 'Node 4 — Flexible Load 2',
+    shortName: 'Node 4 (Flex 2)',
+    mcu: 'Wokwi Node 4 Controller',
+    role: 'Flexible Load (Priority 3)',
+    description: 'Second stage sheddable commercial load.',
+    healthPercent: 99,
+    status: 'online',
+    lastSeen: 'Live Wokwi Stream',
+    electrical: {
+      current: 5.2,
+      currentUnit: 'A',
+      voltage: 230.0,
+      voltageUnit: 'V',
+      power: 1.20,
+      powerUnit: 'kW',
+      loadState: 'CONNECTED',
+    },
+    faultAndHealth: {
+      anomalyScore: 0.02,
+      isolationState: 'Connected',
+      recoveryState: 'Normal',
+    },
+    localDecision: {
+      requiredLoad: 1.20,
+      requiredLoadUnit: 'kW',
+      assignedPriority: 'Priority 3 (Second to shed)',
+      recommendedAction: 'Maintain energization. Curtail after Node 3 if deficit exceeds 1.5 kW.',
+    },
+    specificVisuals: {
+      branchCurrent: '5.20 A',
+      estimatedBranchPower: '1.20 kW',
+      flexibleLoadState: 'Energized',
+      configuredDemand: '1.20 kW',
+      nodeHealth: '99% Nominal',
+    },
+    aiAnalysis: 'Commercial feeder running stably at 1.2 kW. Normal thermal profile.',
+    history: [
+      { time: '10:00:00', current: 5.1, power: 1.18, voltage: 230.0 },
+      { time: '10:00:02', current: 5.2, power: 1.20, voltage: 230.0 },
+      { time: '10:00:04', current: 5.2, power: 1.20, voltage: 230.0 },
+      { time: '10:00:06', current: 5.3, power: 1.22, voltage: 229.9 },
+      { time: '10:00:08', current: 5.2, power: 1.20, voltage: 230.0 },
+    ],
+  },
+  {
+    id: 'sim-5',
+    name: 'Node 5 — High-Demand Load',
+    shortName: 'Node 5 (Demand)',
+    mcu: 'Wokwi Node 5 Controller',
+    role: 'High-Demand Heavy Load',
+    description: 'High consumption load branch with active monitoring.',
+    healthPercent: 96,
+    status: 'online',
+    lastSeen: 'Live Wokwi Stream',
+    electrical: {
+      current: 8.5,
+      currentUnit: 'A',
+      voltage: 230.0,
+      voltageUnit: 'V',
+      power: 1.96,
+      powerUnit: 'kW',
+      loadState: 'CONNECTED',
+    },
+    faultAndHealth: {
+      anomalyScore: 0.04,
+      isolationState: 'Connected',
+      recoveryState: 'Normal',
+    },
+    localDecision: {
+      requiredLoad: 1.96,
+      requiredLoadUnit: 'kW',
+      assignedPriority: 'Priority 2 (Third to shed)',
+      recommendedAction: 'Monitor high draw for sudden line transients or excessive heating.',
+    },
+    specificVisuals: {
+      branchCurrent: '8.50 A',
+      estimatedBranchPower: '1.96 kW',
+      flexibleLoadState: 'Energized',
+      configuredDemand: '1.96 kW',
+      nodeHealth: '96% Nominal',
+    },
+    aiAnalysis: 'Node 5 drawing 1.96 kW. Operating within safety threshold of feeder line.',
+    history: [
+      { time: '10:00:00', current: 8.4, power: 1.93, voltage: 230.0 },
+      { time: '10:00:02', current: 8.5, power: 1.96, voltage: 230.0 },
+      { time: '10:00:04', current: 8.6, power: 1.98, voltage: 229.8 },
+      { time: '10:00:06', current: 8.5, power: 1.96, voltage: 230.0 },
+      { time: '10:00:08', current: 8.5, power: 1.96, voltage: 230.0 },
+    ],
+  },
+]
+
+const INITIAL_PIE_DATA = [
+  { nodeId: 'sim-1', name: 'Node 1 (Solar Bus)', value: 4.32, color: '#f59e0b' },
+  { nodeId: 'sim-2', name: 'Node 2 (Critical)', value: 0.97, color: '#10b981' },
+  { nodeId: 'sim-3', name: 'Node 3 (Flex 1)', value: 1.38, color: '#38bdf8' },
+  { nodeId: 'sim-4', name: 'Node 4 (Flex 2)', value: 1.2, color: '#818cf8' },
+  { nodeId: 'sim-5', name: 'Node 5 (Demand)', value: 1.96, color: '#c084fc' },
+]
+
 export default function App() {
   const [mode, setMode] = useState<Mode>('simulation')
   const [selectedNodeId, setSelectedNodeId] = useState<string>('sim-1')
@@ -166,11 +408,11 @@ export default function App() {
     },
     advisory: 'Nominal equilibrium sustained. Maintain standard generation setpoints and reserve margins.',
   })
-  const [nodes, setNodes] = useState<GridNode[]>([])
-  const [balance, setBalance] = useState<number>(0.0)
+  const [nodes, setNodes] = useState<GridNode[]>(INITIAL_SIMULATION_NODES)
+  const [balance, setBalance] = useState<number>(0.82)
   const [totalSupply, setTotalSupply] = useState<number>(4.32)
   const [totalDemand, setTotalDemand] = useState<number>(3.5)
-  const [pieData, setPieData] = useState<Array<{ nodeId: string; name: string; value: number; color: string }>>([])
+  const [pieData, setPieData] = useState<Array<{ nodeId: string; name: string; value: number; color: string }>>(INITIAL_PIE_DATA)
   const [events, setEvents] = useState<any[]>([])
   const [isSimRunning, setIsSimRunning] = useState<boolean>(true)
   const [isBackendConnected, setIsBackendConnected] = useState<boolean>(false)
