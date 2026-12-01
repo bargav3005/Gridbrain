@@ -1,0 +1,86 @@
+
+# ==========================================
+# GRIDBRAIN - GITIGNORE
+# ==========================================
+
+# ---------- Environment variables & secrets ----------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+secrets/
+credentials.json
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+pip-wheel-metadata/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------- Node.js / Frontend ----------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.npm/
+.next/
+.nuxt/
+.output/
+.vite/
+dist/
+build/
+coverage/
+
+# ---------- Build & generated files ----------
+*.log
+*.tmp
+*.bak
+temp/
+tmp/
+
+# ---------- IDEs ----------
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+
+# ---------- Operating system ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- Testing ----------
+.nyc_output/
+playwright-report/
+test-results/
+
+# ---------- Database files ----------
+*.sqlite
+*.sqlite3
+*.db
+
+# ---------- Large generated files ----------
+*.zip
+*.tar
+*.gz
+*.7z
